@@ -1,0 +1,146 @@
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  background: #eef2f5;
+}
+
+/* TOP BAR */
+.topbar {
+  background: #1f4e79;
+  color: white;
+  padding: 15px 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.topbar h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 220px;
+  height: 100vh;
+  background: #e4e9ef;
+  position: fixed;
+  padding: 20px 0;
+  border-right: 1px solid #ccc;
+}
+
+.sidebar h3 {
+  text-align: center;
+  color: #333;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar li {
+  padding: 12px 20px;
+  cursor: pointer;
+  color: #333;
+}
+
+.sidebar li:hover {
+  background: #cfd8e3;
+}
+
+/* MAIN CONTENT */
+.main {
+  margin-left: 240px;
+  padding: 25px;
+}
+
+/* SECTION TITLES */
+.section h2 {
+  color: #1f4e79;
+  border-bottom: 2px solid #1f4e79;
+  padding-bottom: 5px;
+}
+
+/* CARD STYLE (PANELS) */
+.card {
+  background: white;
+  padding: 15px;
+  margin: 10px 10px 10px 0;
+  display: inline-block;
+  width: 260px;
+  border-left: 5px solid #1f4e79;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* FORM CONTAINER */
+.form-box {
+  background: white;
+  padding: 20px;
+  margin-top: 15px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  width: 400px;
+}
+/* INPUT FIELDS */
+input, select {
+  width: 95%;
+  padding: 10px;
+  margin: 8px 0;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+/* BUTTONS */
+button {
+  background: #1f4e79;
+  color: white;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-top: 5px;
+}
+
+button:hover {
+  background: #163a5a;
+}
+
+/* ALLOCATION DISPLAY */
+#allocationList {
+  margin-top: 20px;
+  background: white;
+  padding: 15px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+#allocationList p {
+  padding: 8px;
+  border-bottom: 1px solid #eee;
+}
+
+/* TABLE STYLE (for attendance/incident later if needed) */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  margin-top: 15px;
+}
+
+table th {
+  background: #1f4e79;
+  color: white;
+  padding: 10px;
+}
+
+table td {
+  padding: 10px;
+  border: 1px solid #ddd;
+}
+
+/* HIDDEN SECTIONS */
+.hidden {
+  display: none;
+}

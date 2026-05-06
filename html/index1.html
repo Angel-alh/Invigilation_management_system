@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invigilator Dashboard</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+        <h2>Invigilation Management System</h2>
+        <div class="user">Invigilator</div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h3>MENU</h3>
+
+        <ul>
+            <li onclick="showSection('home')">Home</li>
+            <li onclick="showSection('mysessions')">My Sessions</li>
+            <li onclick="showSection('attendance')">Attendance</li>
+            <li onclick="showSection('incident')">Report Incident</li>
+        </ul>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main">
+
+        <!-- HOME -->
+        <div id="home" class="section">
+            <div class="card">
+                Assigned Sessions:
+                <b>3</b>
+            </div>
+
+            <div class="card">
+                Attendance Submitted:
+                <b>2</b>
+            </div>
+
+            <div class="card">
+                Incident Reports:
+                <b>1</b>
+            </div>
+        </div>
+
+        <!-- MY SESSIONS -->
+        <div id="mysessions" class="section hidden">
+
+            <h2>My Assigned Sessions</h2>
+
+            <div class="form-box">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Course</th>
+                            <th>Date</th>
+                            <th>Venue</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>CS 101</td>
+                            <td>12 May 2026</td>
+                            <td>Room A1</td>
+                        </tr>
+
+                        <tr>
+                            <td>IS 239</td>
+                            <td>14 May 2026</td>
+                            <td>Room B2</td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        <!-- ATTENDANCE -->
+        <div id="attendance" class="section hidden">
+
+            <h2>Attendance Submission</h2>
+
+            <div class="form-box">
+
+                <input type="number"
+                       id="sessionId"
+                       placeholder="Session ID">
+
+                <select id="attendanceStatus">
+                    <option value="1">Present</option>
+                    <option value="0">Absent</option>
+                </select>
+
+                <button onclick="recordAttendance()">
+                    Submit Attendance
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- INCIDENT -->
+        <div id="incident" class="section hidden">
+
+            <h2>Incident Reporting</h2>
+
+            <div class="form-box">
+
+                <input type="number"
+                       id="incidentSession"
+                       placeholder="Session ID">
+
+                <input type="text"
+                       id="incidentDesc"
+                       placeholder="Describe Incident">
+
+                <button onclick="reportIncident()">
+                    Submit Report
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="../js/app.js"></script>
+
+</body>
+</html>
