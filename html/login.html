@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Invigilation Management System</title>
+
+    <link rel="stylesheet" href="../css/login.css">
+</head>
+
+<body>
+
+    <!-- TOP NAVBAR -->
+    <div class="topbar">
+        <h2>Invigilation Management System</h2>
+        <div class="user">Login</div>
+    </div>
+
+    <div class="container">
+        <!-- RIGHT SIDE -->
+        <div class="right-panel">
+
+            <!-- LOGIN FORM -->
+            <div id="loginForm">
+
+                <h2>Login</h2>
+
+                <input type="email" id="loginEmail" placeholder="Email Address">
+
+                <input type="password" id="loginPassword" placeholder="Password">
+
+                <select id="loginRole">
+                    <option value="examofficer">Examination Officer</option>
+                    <option value="invigilator">Invigilator</option>
+                </select>
+
+                <button onclick="loginUser()">
+                    Login
+                </button>
+
+                <p class="switch">
+                    Don't have an account?
+                    <span onclick="showSignup()">Sign Up</span>
+                </p>
+
+            </div>
+
+            <!-- SIGNUP FORM -->
+            <div id="signupForm" class="hidden">
+
+                <h2>Create Account</h2>
+
+                <input type="text" id="signupName" placeholder="Full Name">
+
+                <input type="email" id="signupEmail" placeholder="Email Address">
+
+                <input type="password" id="signupPassword" placeholder="Password">
+
+                <select id="signupRole">
+                    <option value="examofficer">Examination Officer</option>
+                    <option value="invigilator">Invigilator</option>
+                </select>
+
+                <button onclick="signupUser()">
+                    Sign Up
+                </button>
+
+                <p class="switch">
+                    Already have an account?
+                    <span onclick="showLogin()">Login</span>
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="../js/login.js"></script>
+
+</body>
+
+</html>
