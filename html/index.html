@@ -20,7 +20,7 @@
     <ul>
       <li onclick="showSection('home')">Home</li>
       <li onclick="showSection('allocation')">Allocation</li>
-      <li onclick="showSection('attendance')">Attendance RRReports</li>
+      <li onclick="showSection('attendanceReports')">Attendance Reports</li>
       <li onclick="showSection('incidentReports')">Incidents Reports</li>
     </ul>
   </div>
@@ -37,7 +37,7 @@
 
     <!-- ALLOCATION -->
     <div id="allocation" class="section hidden">
-      <h2>Allocation </h2>
+      <h2>Allocation</h2>
 
       <input type="text" id="invName" placeholder="Invigilator Name">
       <button onclick="addInvigilator()">Add Invigilator</button>
@@ -51,8 +51,6 @@
       <br><br>
 
       <button onclick="generateAllocation()">Generate Allocation</button>
-
-      <!-- <div id="allocationList"></div>-->
     </div>
 
     <!-- ATTENDANCE -->
@@ -60,26 +58,32 @@
 
       <h2>Attendance Reports</h2>
 
-      <div class="form-box">
+     <!-- <div class="form-box">
+        <input type="number" id="sessionId" placeholder="Session ID">
 
-        <table>
+        <select id="attendanceStatus">
+          <option value="Present">Present</option>
+          <option value="Late">Late</option>
+          <option value="Absent">Absent</option>
+        </select>
 
-          <thead>
-            <tr>
-              <th>Invigilator</th>
-              <th>Session</th>
-              <th>Status</th>
-              <th>Time</th>
-            </tr>
-          </thead>
+        <button onclick="recordAttendance()">Record Attendance</button>
+      </div>-->
 
-          <tbody id="attendanceTableBody">
+      <br>
 
-          </tbody>
+      <table border="1" width="100%">
+        <thead>
+          <tr>
+            <th>Invigilator</th>
+            <th>Course</th>
+            <th>Status</th>
+            <th>Time</th>
+          </tr>
+        </thead>
 
-        </table>
-
-      </div>
+        <tbody id="attendanceTableBody"></tbody>
+      </table>
 
     </div>
 
@@ -88,26 +92,26 @@
 
       <h2>Incident Reports</h2>
 
-      <div class="form-box">
+     <!-- <div class="form-box">
+        <input type="number" id="incidentSession" placeholder="Session ID">
+        <input type="text" id="incidentDesc" placeholder="Incident Description">
+        <button onclick="reportIncident()">Report Incident</button>
+      </div>-->
 
-        <table>
+      <br>
 
-          <thead>
-            <tr>
-              <th>Session</th>
-              <th>Invigilator</th>
-              <th>Incident</th>
-              <th>Time</th>
-            </tr>
-          </thead>
+      <table border="1" width="100%">
+        <thead>
+          <tr>
+            <th>Session</th>
+            <th>Invigilator</th>
+            <th>Incident</th>
+            <th>Time</th>
+          </tr>
+        </thead>
 
-          <tbody id="incidentTableBody">
-
-          </tbody>
-
-        </table>
-
-      </div>
+        <tbody id="incidentTableBody"></tbody>
+      </table>
 
     </div>
 

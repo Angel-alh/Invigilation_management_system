@@ -2,6 +2,7 @@ let invigilators = [];
 let sessions = [];
 let allocations = [];
 let incidents = [];
+let attendanceRecords = [];
 
 // NAVIGATION
 function showSection(id) {
@@ -9,21 +10,39 @@ function showSection(id) {
   document.getElementById(id).classList.remove('hidden');
 }
 
-// ADD INVIGILATOR
+/* =========================
+   INVIGILATOR MANAGEMENT
+========================= */
+
 function addInvigilator() {
   let name = document.getElementById("invName").value;
+
+  if (!name) {
+    alert("Enter invigilator name");
+    return;
+  }
 
   invigilators.push({
     id: Date.now(),
     name: name,
     available: true
   });
+
+  document.getElementById("invName").value = "";
 }
 
-// ADD SESSION
+/* =========================
+        SESSION SETUP
+========================= */
+
 function addSession() {
   let course = document.getElementById("course").value;
   let date = document.getElementById("date").value;
+
+  if (!course || !date) {
+    alert("Enter course and date");
+    return;
+  }
 
   sessions.push({
     id: Date.now(),
@@ -35,7 +54,10 @@ function addSession() {
   document.getElementById("totalSessions").innerText = sessions.length;
 }
 
-// GENERATE ALLOCATION
+/* =========================
+     ALLOCATION SYSTEM
+========================= */
+
 function generateAllocation() {
   allocations = [];
 
@@ -46,61 +68,132 @@ function generateAllocation() {
       session.invigilatorId = inv.id;
       inv.available = false;
 
-      allocations.push({ sessionId: session.id, invigilatorId: inv.id });
+      allocations.push({
+        sessionId: session.id,
+        invigilatorId: inv.id
+      });
     }
   });
 
   displayAllocations();
 }
 
-// DISPLAY
 function displayAllocations() {
   let div = document.getElementById("allocationList");
+  if (!div) return;
+
   div.innerHTML = "";
 
   allocations.forEach(a => {
     let inv = invigilators.find(i => i.id === a.invigilatorId);
     let ses = sessions.find(s => s.id === a.sessionId);
 
-    div.innerHTML += `<p>${inv.name} → ${ses.course}</p>`;
+    div.innerHTML += `<p>${inv?.name || "Unknown"} → ${ses?.course || "Unknown"}</p>`;
   });
 }
 
-// ATTENDANCE
+/* =========================
+     ATTENDANCE SYSTEM
+========================= */
+
 function recordAttendance() {
   let sessionId = Number(document.getElementById("sessionId").value);
-  let status = Number(document.getElementById("attendanceStatus").value);
+  let status = document.getElementById("attendanceStatus").value;
 
-  if (status === 0) {
-    emergencyReplace(sessionId);
+  let session = sessions.find(s => s.id === sessionId);
+
+  if (!session) {
+    alert("Session not found!");
+    return;
   }
-}
 
-// EMERGENCY REPLACEMENT
-function emergencyReplace(sessionId) {
-  let inv = invigilators.find(i => i.available);
+  let inv = invigilators.find(i => i.id === session.invigilatorId);
 
-  if (inv) {
-    let session = sessions.find(s => s.id === sessionId);
-    session.invigilatorId = inv.id;
-    inv.available = false;
-
-    alert("Replacement assigned!");
-  } else {
-    alert("No invigilator available!");
-  }
-}
-
-// INCIDENT
-function reportIncident() {
-  let sessionId = Number(document.getElementById("incidentSession").value);
-  let desc = document.getElementById("incidentDesc").value;
-
-  incidents.push({
-    id: Date.now(),
-    sessionId,
-    desc
+  attendanceRecords.push({
+    sessionId: sessionId,
+    invigilatorId: session.invigilatorId,
+    invigilatorName: inv ? inv.name : "Unassigned",
+    course: session.course,
+    status: status,
+    time: new Date().toLocaleString()
   });
 
-  document.getElementById("totalIncidents").innerText = incidents.length;
+  displayAttendance();
+
+  alert("Attendance recorded successfully!");
 }
+
+function displayAttendance() {
+  let tbody = document.getElementById("attendanceTableBody");
+  if (!tbody) return;
+
+  tbody.innerHTML = "";
+
+  if (attendanceRecords.length === 0) {
+    tbody.innerHTML = `
+      <tr>
+        <td colspan="4" style="text-align:center; color:gray;">
+          No attendance records yet
+        </td>
+      </tr>
+    `;
+    return;
+  }
+
+  attendanceRecords.forEach(a => {
+    tbody.innerHTML += `
+      <tr>
+        <td>${a.invigilatorName}</td>
+        <td>${a.course}</td>
+        <td>${a.status}</td>
+        <td>${a.time}</td>
+      </tr>
+    `;
+  });
+}
+
+/* =========================
+   INCIDENTS
+========================= */
+
+function displayIncidents() {
+  let tbody = document.getElementById("incidentTableBody");
+  if (!tbody) return;
+
+  tbody.innerHTML = "";
+
+  // SHOW MESSAGE IF NO INCIDENTS
+  if (incidents.length === 0) {
+    tbody.innerHTML = `
+      <tr>
+        <td colspan="4" style="text-align:center; color:gray;">
+          No incidents reported yet
+        </td>
+      </tr>
+    `;
+    return;
+  }
+
+  incidents.forEach(i => {
+    let session = sessions.find(s => s.id === i.sessionId);
+    let inv = invigilators.find(v => v.id === session?.invigilatorId);
+
+    tbody.innerHTML += `
+      <tr>
+        <td>${session?.course || "Unknown"}</td>
+        <td>${inv?.name || "Unassigned"}</td>
+        <td>${i.desc}</td>
+        <td>${i.time}</td>
+      </tr>
+    `;
+  });
+}
+
+/* =========================
+   INIT
+========================= */
+
+document.addEventListener("DOMContentLoaded", function () {
+  displayAttendance();
+  displayIncidents();
+});
